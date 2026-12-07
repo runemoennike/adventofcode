@@ -1,0 +1,12 @@
+# Rust build output
+/target/
+**/target/
+# Backup files from rustfmt
+**/*.rs.bk
+# MSVC debug info
+*.pdb
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
