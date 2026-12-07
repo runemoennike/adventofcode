@@ -1,28 +1,28 @@
 use itertools::Itertools;
 use std::collections::HashMap;
 
-pub fn part_1(input: &str) -> i32 {
+pub fn part_1(input: &str) -> i64 {
     let histogram = build_histogram(input);
-    let sorted = histogram.iter().k_largest_by_key(3, |t| t.1);
+    let top = histogram.iter().k_largest_by_key(3, |t| t.1);
 
-    sorted.map(|t| t.0).product()
+    top.map(|t| t.0).product()
 }
 
-pub fn part_2(input: &str) -> i32 {
+pub fn part_2(input: &str) -> i64 {
     let histogram = build_histogram(input);
-    let sorted = histogram.iter().k_smallest_by_key(3, |t| t.1);
+    let bottom = histogram.iter().k_smallest_by_key(3, |t| t.1);
 
-    sorted.map(|t| t.0).product()
+    bottom.map(|t| t.0).product()
 }
 
-fn build_histogram(input: &str) -> HashMap<i32, i32> {
+fn build_histogram(input: &str) -> HashMap<i64, usize> {
     let lines = input.lines().filter(|s| !s.trim().is_empty());
-    let numbers = lines.map(|l| match l.parse::<i32>() {
-        Ok(n) => n,
-        Err(err) => panic!("Input contained a non-integer entry: {err}."),
+    let numbers = lines.map(|l| {
+        l.parse::<i64>()
+            .expect("Input contained a non-integer entry: {err}.")
     });
 
-    let mut histogram: HashMap<i32, i32> = HashMap::new();
+    let mut histogram: HashMap<i64, usize> = HashMap::new();
     for number in numbers {
         histogram.entry(number).and_modify(|c| *c += 1).or_insert(1);
     }

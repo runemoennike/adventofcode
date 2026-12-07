@@ -1,29 +1,23 @@
-use std::env;
+use std::{env, process::ExitCode};
 
 mod days;
 
-fn main() {
+fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
 
-    if args.len() != 3 {
+    let [_, day, part] = args.as_slice() else {
         eprintln!("Usage: aoc2026 <day> <part>");
-        return;
-    }
-
-    let day: i32 = match args[1].trim().parse() {
-        Ok(n) => n,
-        Err(_err) => {
-            eprintln!("Day must be an integer");
-            return;
-        }
+        return ExitCode::FAILURE;
     };
 
-    let part: i32 = match args[2].trim().parse() {
-        Ok(n @ 1..=2) => n,
-        _ => {
-            eprintln!("Part must be 1 or 2.");
-            return;
-        }
+    let Ok(day) = day.trim().parse::<i32>() else {
+        eprintln!("Day must be an integer");
+        return ExitCode::FAILURE;
+    };
+
+    let Ok(part @ 1..=2) = part.parse::<i32>() else {
+        eprintln!("Part must be 1 or 2.");
+        return ExitCode::FAILURE;
     };
 
     println!("Day: {day}");
@@ -33,8 +27,13 @@ fn main() {
     match (day, part) {
         (1, 1) => println!("{}", days::day_01::part_1(&input)),
         (1, 2) => println!("{}", days::day_01::part_2(&input)),
-        _ => eprintln!("Day {day} not found."),
+        _ => {
+            eprintln!("Day {day} not found.");
+            return ExitCode::FAILURE;
+        }
     }
+
+    ExitCode::SUCCESS
 }
 
 fn read_input(day: i32) -> String {
