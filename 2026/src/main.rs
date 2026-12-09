@@ -21,6 +21,7 @@ fn main() -> ExitCode {
     };
 
     println!("Day: {day}");
+    println!("Part: {part}");
 
     let input = read_input(day);
 
@@ -28,6 +29,7 @@ fn main() -> ExitCode {
         (1, 1) => println!("{}", days::day_01::part_1(&input)),
         (1, 2) => println!("{}", days::day_01::part_2(&input)),
         (2, 1) => println!("{}", days::day_02::part_1(&input)),
+        (2, 2) => println!("{}", days::day_02::part_2(&input)),
         _ => {
             eprintln!("Day {day} not found.");
             return ExitCode::FAILURE;
