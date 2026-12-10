@@ -23,13 +23,17 @@ fn main() -> ExitCode {
     println!("Day: {day}");
     println!("Part: {part}");
 
-    let input = read_input(day);
+    let Ok(input) = std::fs::read_to_string(format!("puzzle_input/day_{day:02}.txt")) else {
+        eprintln!("Unable to read puzzle input for day {day}.");
+        return ExitCode::FAILURE;
+    };
 
     match (day, part) {
         (1, 1) => println!("{}", days::day_01::part_1(&input)),
         (1, 2) => println!("{}", days::day_01::part_2(&input)),
         (2, 1) => println!("{}", days::day_02::part_1(&input)),
         (2, 2) => println!("{}", days::day_02::part_2(&input)),
+        (3, 1) => println!("{}", days::day_03::part_1(&input)),
         _ => {
             eprintln!("Day {day} not found.");
             return ExitCode::FAILURE;
@@ -37,11 +41,4 @@ fn main() -> ExitCode {
     }
 
     ExitCode::SUCCESS
-}
-
-fn read_input(day: i32) -> String {
-    match std::fs::read_to_string(format!("puzzle_input/day_{day:02}.txt")) {
-        Ok(contents) => contents,
-        Err(err) => panic!("Unable to find puzzle input for day {day}: {err}"),
-    }
 }
