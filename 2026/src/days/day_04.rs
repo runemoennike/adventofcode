@@ -23,12 +23,33 @@ pub fn part_1(input: &str) -> usize {
 pub fn part_2(input: &str) -> usize {
     let barcode = parse_many(input).concat();
 
-    let Some(instructions) = bfs_shortest(&barcode) else {
-        panic!("Did not find solution for {barcode:?}");
-    };
-    println!("Found {instructions:?} for {barcode:?}.");
+    for len in 1..barcode.len() {
+        let segments: Vec<&[i8]> = barcode.chunks(len).collect();
+        if segments_are_equal(len, &segments) {
+            return len;
+        }
+    }
 
-    instructions.len()
+    barcode.len()
+}
+
+fn segments_are_equal(tested_length: usize, segments: &[&[i8]]) -> bool {
+    if segments.len() < 2 {
+        return true;
+    }
+
+    for idx in 0..tested_length {
+        if !segments
+            .iter()
+            .map(|s| if idx < s.len() { s[idx] } else { 0 })
+            .filter(|&n| n > 0)
+            .all_equal()
+        {
+            return false;
+        }
+    }
+
+    true
 }
 
 fn bfs_shortest(barcode: &[i8]) -> Option<Vec<i8>> {
@@ -44,15 +65,10 @@ fn bfs_shortest(barcode: &[i8]) -> Option<Vec<i8>> {
     }
 
     let mut queue = VecDeque::from_iter(alphabet.iter().copied().map(|n| vec![n]));
-    let mut max_len = 0;
 
     while let Some(instructions) = queue.pop_front() {
         if instructions.len() > barcode.len() {
             panic!("Instructions are now longer than barcode.");
-        }
-        if instructions.len() > max_len {
-            max_len = instructions.len();
-            println!("Testing at depth {max_len}.");
         }
         if can_produce(&instructions, barcode) {
             return Some(instructions);
