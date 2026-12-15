@@ -39,6 +39,7 @@ fn main() -> ExitCode {
         (4, 2) => println!("{}", days::day_04::part_2(&input)),
         (5, 1) => println!("{}", days::day_05::part_1(&input)),
         (5, 2) => println!("{}", days::day_05::part_2(&input)),
+        (6, 1) => println!("{}", days::day_06::part_1(&input)),
         _ => {
             eprintln!("Day {day} not found.");
             return ExitCode::FAILURE;
